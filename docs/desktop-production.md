@@ -45,3 +45,9 @@ Use `python3 studio.py world --spec my-world.json --asset-library private-output
 ## Current limitations
 
 Original generated world is a technical fixture, not a TU Dublin model or production quality photorealistic art. The geometric buildings have no interiors, simplified box collision and no GIS integration. Texture checks do not replace Khronos validation. Physical GPU performance and real Megascans assets are untested. Rendered review views are CPU Cycles renders; this machine lacks OpenImageDenoise, so the previews may be noisy. Godot smoke uses headless compatibility rendering; native Forward+ appearance has not been verified. No executable installer or autonomous Studio agents yet.
+
+## Native high-fidelity profile (29 December 2026)
+
+`tools/godot/desktop_quality.gd` is now consumed by the native review generator. Forward+ selects AgX tone mapping, temporal antialiasing, SSR, SSAO, SSIL and SDFGI; reduced-cost mode disables SDFGI/SSIL and changes antialiasing. Static geometry is marked for GI, and the profile exposes an explicitly positioned local reflection probe helper. These are configurable art-direction settings, not device performance guarantees. Compatibility smoke tests disable unsupported effects. The EQ-specific placements and source assets are kept in the private game deliverable.
+
+`tools/materials/compose_surface.py` provides two optional Pillow/NumPy material operations: seeded masonry tone variation, and layout-preserving scan-detail composition. The second keeps authored paving bands and other fixed colour layouts intact. Use a new output file, keep original scanned textures and their rights record, and inspect results at fixed camera positions before acceptance. Run `python tools/materials/tests/test_compose_surface.py` to test determinism and layout preservation. Native Forward+ rendering remains to be verified on a physical supported GPU.
