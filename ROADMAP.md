@@ -1,13 +1,13 @@
-# Roadmap
+# Roadmap — desktop first
 
-The current milestone is external architecture review, not a showcase or AAA release.
+| Stage | Status | Capability |
+|---|---|---|
+| Foundation | Tested | Tool audit, provenance/rights gate, original rig roundtrip, local asset intake |
+| Desktop world pipeline | Tested fixture | Validated world specification, modular Blender generator, camera review, GLB, private asset/material library, native Godot review |
+| Photorealistic asset integration | Next | Acquire licensed Megascans, replace procedural placeholders with curated scans, compare identical camera views; measured GIS/architectural reconstruction |
+| Character and animation | Next | Original rigged character, clothing, hair, walk/run/cycle/mount/dismount clips, contact checks |
+| Desktop environment polish | Next | PBR/lighting, interaction, visual reference checks, graphical GPU benchmark, LOD and real geometry validation |
+| Studio interface | Later | Unified local job control, asset browser, scene authoring, review/approval workflow |
+| Publishing | Later | Native or web deployment for separate game project; mobile quality tier once desktop approved |
 
-| Status | Work |
-|---|---|
-| Implemented | Planar navigation, frame metrics, basic manifest checks, mesh export script, unit tests |
-| Defined | Production standards, candidate tools, agent instructions, pipeline contracts |
-| Next | Incorporate reviewer feedback; harden runtime input validation; rigged GLB round-trip; provenance schema and file validation |
-| Later | Engine adapters, environment and character automation, animation contact checks, visual regression and device benchmarks |
-| Deferred | Autonomous multi-agent execution, large-world streaming, technical showcase |
-
-Promote a capability only when its code, reproducible test and evidence exist. Do not equate a catalogue entry with integration.
+Promote only when code, independent review and reproducible evidence exist. A fixture pass is not approval of the delivered campus.

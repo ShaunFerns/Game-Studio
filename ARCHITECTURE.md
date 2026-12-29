@@ -17,7 +17,7 @@ flowchart TD
  Q --> V
 ```
 
-Only the JavaScript utilities, manifest validator and basic Blender exporter currently execute. The other boxes describe intended interfaces, not running services.
+The JavaScript utilities, manifest/GLB checks, Blender exporter and private asset intake execute. The local Studio command now builds an original architectural world, review artifacts and a native Godot desktop adapter. Other production boxes are intended interfaces, not running services.
 
 ## Decisions for review
 - Keep renderer-independent code small; delegate physics, animation graphs, streaming and rendering to mature engines/libraries.

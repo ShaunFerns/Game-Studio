@@ -4,7 +4,12 @@ An early-stage, independent AI-assisted game production toolkit. The goal is to 
 
 **External architecture review requested.** Start with [REVIEW.md](REVIEW.md), then [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md).
 
+## Desktop-first production
+The Studio targets high-quality desktop environments first; mobile optimisation is a separate later tier. [Desktop production workflow](docs/desktop-production.md).
+
 ## Current implementation
+- Local command-line Studio: `python3 studio.py doctor` and `python3 studio.py world` (validated procedural world, editable Blender, GLB, fixed-camera review, native Godot adapter).
+- Private library asset placements and PBR material overrides, verified provenance hashes, desktop benchmark capture hooks.
 - [42-tool audit](docs/tool-audit-2026-12-29.md) and machine-readable registry screening.
 - [Local asset intake](docs/local-asset-intake.md): private, provenance-tracked Blender/GLB pipeline with a tested texture swatch export; suitable for evaluating properly acquired Megascans textures.
 - Rigged mesh round-trip tested in Blender 4.3.2.
@@ -13,7 +18,7 @@ An early-stage, independent AI-assisted game production toolkit. The goal is to 
 - Node unit tests and GitHub Actions workflow.
 - Production standards, candidate tool catalogue and reusable agent instructions.
 
-Character generation, autonomous agents, engine adapters and end-to-end production pipelines are not implemented. No AAA quality or performance claim is made.
+Character generation, autonomous agents, full cinematic pipeline and production-ready geography/landmark automation are not implemented. The native Godot review adapter is implemented; game-specific integration remains separate. No AAA quality or performance claim is made.
 
 ## Run locally
 Requires Node 22+. No npm dependencies are required.

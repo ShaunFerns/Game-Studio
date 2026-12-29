@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "courtyard-benchmark",
+  "description": "Original fictional urban university courtyard; a desktop production benchmark, not a reconstruction of TU Dublin.",
+  "rights": {"status": "approved", "source": "Original procedural Studio fixture; no third-party source assets"},
+  "size": [50, 38],
+  "seed": 71,
+  "spawn": [0, -13],
+  "buildings": [
+    {"id":"west-hall", "center":[-17, 1], "size":[11, 25], "floors":3, "style":"brick"},
+    {"id":"north-library", "center":[0, 13], "size":[21, 7], "floors":3, "style":"stone"},
+    {"id":"east-studio", "center":[17, 1], "size":[11, 25], "floors":2, "style":"modern"}
+  ],
+  "paving": [
+    {"center":[0, -2], "size":[9, 29], "style":"paving"},
+    {"center":[0, -9], "size":[29, 5], "style":"paving"},
+    {"center":[0, 8], "size":[23, 3], "style":"paving"}
+  ],
+  "planters": [
+    {"center":[-8, -3], "size":[4, 9], "trees":2},
+    {"center":[8, -3], "size":[4, 9], "trees":2},
+    {"center":[-8, 5], "size":[4, 3], "trees":1},
+    {"center":[8, 5], "size":[4, 3], "trees":1}
+  ],
+  "benches":[[-6,-9],[6,-9],[-6,8],[6,8]],
+  "lamps":[[-5,-12],[5,-12],[-5,0],[5,0],[-5,9],[5,9]],
+  "cameras":[
+    {"id":"arrival","position":[0,-17,2.1],"target":[0,5,4]},
+    {"id":"overview","position":[28,-35,31],"target":[0,2,2]},
+    {"id":"detail","position":[-4,-6,2.0],"target":[-16,3,3]}
+  ]
+}

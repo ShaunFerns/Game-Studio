@@ -54,8 +54,8 @@ def validate(root, data):
         if p.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
             raise ValueError("PNG/JPEG textures required")
         paths[channel] = p
-    size = data.get("maxTextureSize", 1024)
-    if type(size) is not int or size not in (256, 512, 1024, 2048):
+    size = data.get("maxTextureSize", 2048)
+    if type(size) is not int or size not in (256, 512, 1024, 2048, 4096):
         raise ValueError("Unsupported maximum texture size")
     return paths, evidence
 
@@ -75,7 +75,7 @@ def run(root, manifest, output, blender):
     dest.mkdir(exist_ok=False)
     try:
         job = {"id": data["id"], "paths": {k:str(v) for k,v in paths.items()},
-               "maxTextureSize": data.get("maxTextureSize",1024)}
+               "maxTextureSize": data.get("maxTextureSize",2048)}
         config = dest / "job.json"
         config.write_text(json.dumps(job))
         script = Path(__file__).with_name("prepare_blender.py")

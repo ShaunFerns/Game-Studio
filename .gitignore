@@ -8,3 +8,5 @@ coverage/
 private-assets/
 private-output/
 __pycache__/
+
+.godot/
