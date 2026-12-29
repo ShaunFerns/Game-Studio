@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "policy": "Candidates are not approved dependencies. Approval requires verified upstream URL, immutable revision, code/asset/weight licences, security review and reproducible test.",
+  "tools": [
+    {
+      "name": "Blender",
+      "url": "https://github.com/blender/blender",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false
+    },
+    {
+      "name": "Three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false
+    },
+    {
+      "name": "Godot",
+      "url": "https://github.com/godotengine/godot",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false
+    },
+    {
+      "name": "MPFB",
+      "url": "https://github.com/makehumancommunity/mpfb2",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false
+    },
+    {
+      "name": "GameRig",
+      "url": "https://github.com/Arminando/GameRig",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false
+    },
+    {
+      "name": "Kimodo",
+      "url": "https://github.com/nv-tlabs/kimodo",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false
+    }
+  ]
+}

@@ -1,19 +1,31 @@
-"""Run in Blender: blender -b source.blend --python export_glb.py -- destination.glb
-Export visible mesh objects using glTF Y-up conversion. Review scale, UVs and materials separately."""
+"""Blender headless GLB export. Use --python-exit-code 1 before --python.
+Rig and animation preservation require independent round-trip testing."""
 import bpy, sys
 from pathlib import Path
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-if not args or Path(args[0]).suffix.lower() != ".glb":
-    raise SystemExit("Provide a destination .glb path after --")
+if len(args) != 1 or Path(args[0]).suffix.lower() != ".glb":
+    raise ValueError("Provide one destination .glb path")
 if abs(bpy.context.scene.unit_settings.scale_length - 1.0) > 1e-6:
-    raise SystemExit("Set scene unit scale to 1 metre before export")
-meshes=[o for o in bpy.context.scene.objects if o.type=="MESH" and o.visible_get() and not o.hide_render]
+    raise ValueError("Set scene unit scale to 1 metre")
+meshes = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.visible_get() and not o.hide_render]
 if not meshes:
-    raise SystemExit("No visible mesh objects to export")
+    raise ValueError("No visible mesh objects")
+rigs = set()
+for mesh in meshes:
+    for mod in mesh.modifiers:
+        if mod.type == "ARMATURE" and mod.object:
+            rigs.add(mod.object)
+    if mesh.parent and mesh.parent.type == "ARMATURE":
+        rigs.add(mesh.parent)
 bpy.ops.object.select_all(action="DESELECT")
-for o in meshes: o.select_set(True)
-bpy.context.view_layer.objects.active=meshes[0]
-out=Path(args[0]).resolve()
+for obj in [*meshes, *rigs]:
+    if not obj.visible_get():
+        raise ValueError("Required rig is not visible: " + obj.name)
+    obj.select_set(True)
+bpy.context.view_layer.objects.active = meshes[0]
+out = Path(args[0]).resolve()
 out.parent.mkdir(parents=True, exist_ok=True)
-bpy.ops.export_scene.gltf(filepath=str(out), export_format="GLB", use_selection=True, export_yup=True)
-print("Exported", len(meshes), "meshes to", out)
+result = bpy.ops.export_scene.gltf(filepath=str(out), export_format="GLB", use_selection=True, export_yup=True, export_animations=True, export_skins=True)
+if "FINISHED" not in result or not out.is_file():
+    raise RuntimeError("Export failed")
+print("Exported", len(meshes), "meshes and", len(rigs), "rigs")

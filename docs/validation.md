@@ -1,0 +1,3 @@
+# Validation
+
+Run npm test with Node 22+. The existing v1 manifest validator is metadata-only; src/artifact-gate.mjs is a separate asynchronous Node-only integrity gate. Call inspectArtifact(workspace, asset) and reject any returned error. It checks SHA-256, workspace containment, rights approval declaration, required provenance and basic GLB structure. It does not establish legal rights, validate geometry/accessors, prove renderability or enforce OS isolation. The synthetic test is not a real asset. Next integrate Khronos glTF Validator and a real Blender-to-engine fixture. Navigation remains legacy experimental runtime code, not a production dependency.
