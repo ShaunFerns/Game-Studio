@@ -49,6 +49,132 @@
       "revision": null,
       "licence": null,
       "verified": false
+    },
+    {
+      "name": "Claude Code Game Studios",
+      "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Production coordination"
+    },
+    {
+      "name": "Unity MCP",
+      "url": "https://github.com/CoplayDev/unity-mcp",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Unity editor automation"
+    },
+    {
+      "name": "Infinigen",
+      "url": "https://github.com/princeton-vl/infinigen",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Procedural environments"
+    },
+    {
+      "name": "MCP for Blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Blender automation"
+    },
+    {
+      "name": "TRELLIS",
+      "url": "https://github.com/microsoft/TRELLIS",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Image-to-3D generation"
+    },
+    {
+      "name": "UniRig",
+      "url": "https://github.com/VAST-AI-Research/UniRig",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Automatic rigging"
+    },
+    {
+      "name": "HY-Motion 1.0",
+      "url": "https://github.com/Tencent-Hunyuan/HY-Motion-1.0",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Motion generation"
+    },
+    {
+      "name": "LLMUnity",
+      "url": "https://github.com/undreamai/LLMUnity",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Unity NPC dialogue"
+    },
+    {
+      "name": "Kokoro",
+      "url": "https://github.com/hexgrad/kokoro",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Speech synthesis"
+    },
+    {
+      "name": "ACE-Step",
+      "url": "https://github.com/ACE-Music/ACE-Step",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Music generation research candidate"
+    },
+    {
+      "name": "HunyuanVideo-Foley",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Foley generation"
+    },
+    {
+      "name": "Mirror",
+      "url": "https://github.com/MirrorNetworking/Mirror",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Unity multiplayer"
+    },
+    {
+      "name": "Autopilot",
+      "url": "https://github.com/ramenvr/autopilot",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Engine-specific playtesting"
+    },
+    {
+      "name": "HyperFrames",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "status": "candidate",
+      "revision": null,
+      "licence": null,
+      "verified": false,
+      "role": "Video and trailer production"
     }
   ]
 }
