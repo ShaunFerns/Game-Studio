@@ -95,7 +95,7 @@ def world(a):
     spec=job/"world.json"
     spec.write_text(json.dumps(d,indent=2)+"\n")
     (job/"asset-inputs.json").write_text(json.dumps({i:r["path"] for i,r in library.items()}))
-    report={"toolHashes":{str(p.relative_to(ROOT)):digest(p) for p in (ROOT/"studio.py",ROOT/"tools/world/spec.py",ROOT/"tools/world/build_blender.py",ROOT/"tools/godot/review.gd")},"libraryAssets":{i:{k:v for k,v in r.items() if k!="path"} for i,r in library.items()},"schemaVersion":1,"id":d["id"],"profile":"desktop","createdUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceSHA256":digest(spec),"rights":d["rights"],"tools":{"blender":version(a.blender),"godot":version(a.godot) if a.godot_preview or a.godot_smoke else None},"checks":{"world schema":"passed","geometry":"pending","GLB structure":"pending","Godot import and walk":"not requested","fixed camera render":"not requested","visual sign-off":"not approved","desktop FPS":"not measured","mobile":"deferred"}}
+    report={"toolHashes":{str(p.relative_to(ROOT)):digest(p) for p in (ROOT/"studio.py",ROOT/"tools/world/spec.py",ROOT/"tools/world/build_blender.py",ROOT/"tools/godot/review.gd",ROOT/"tools/godot/desktop_quality.gd")},"libraryAssets":{i:{k:v for k,v in r.items() if k!="path"} for i,r in library.items()},"schemaVersion":1,"id":d["id"],"profile":"desktop","createdUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceSHA256":digest(spec),"rights":d["rights"],"tools":{"blender":version(a.blender),"godot":version(a.godot) if a.godot_preview or a.godot_smoke else None},"checks":{"world schema":"passed","geometry":"pending","GLB structure":"pending","Godot import and walk":"not requested","fixed camera render":"not requested","visual sign-off":"not approved","desktop FPS":"not measured","mobile":"deferred"}}
     try:
         cmd=[a.blender,"-b","--factory-startup","--disable-autoexec","--python-exit-code","1","--python",str(ROOT/"tools/world/build_blender.py"),"--",str(spec),str(job)]
         if a.render: cmd.append("--render")
@@ -111,7 +111,7 @@ def world(a):
             report["checks"]["fixed camera render"]="generated; inspect visually"
         if a.godot_preview or a.godot_smoke:
             target=job/"godot"; target.mkdir()
-            for f in ("project.godot","main.tscn","review.gd"):
+            for f in ("project.godot","main.tscn","review.gd","desktop_quality.gd"):
                 shutil.copyfile(ROOT/"tools/godot"/f,target/f)
             for f in ("world.glb","collision.json"):
                 shutil.copyfile(job/f,target/f)
