@@ -1,19 +1,34 @@
 # Game Studio
 
-Independent toolkit for creating browser-based, navigable 3D spaces. It contains no scene-specific assets, maps, institutional material or student data.
+An early-stage, independent AI-assisted game production toolkit. The goal is to coordinate established authoring tools, reusable production skills and evidence-based quality gates, not to build another game engine.
 
-## Architecture
-- **Runtime:** renderer-independent navigation, collision and frame metrics; ES modules usable with Three.js or another renderer.
-- **Authoring:** Blender source files remain editable; export GLB for delivery, never author architecture directly in the runtime.
-- **Quality:** asset provenance, scale, geometry budgets, repeatable device tests, documented visual review.
+**External architecture review requested.** Start with [REVIEW.md](REVIEW.md), then [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md).
 
-## Quick start
-Run `npm test` (Node 22+). Consume this repository as a pinned Git dependency in a project. Import from `@game-studio/core`.
+## Current implementation
+- Renderer-independent planar navigation, collision and frame metrics in JavaScript.
+- Asset manifest validation and a headless Blender GLB export script.
+- Node unit tests and GitHub Actions workflow.
+- Production standards, candidate tool catalogue and reusable agent instructions.
 
-```js
-import { createNavigator, FrameStats, validateManifest } from '@game-studio/core';
+Character generation, autonomous agents, engine adapters and end-to-end production pipelines are not implemented. No AAA quality or performance claim is made.
+
+## Run locally
+Requires Node 22+. No npm dependencies are required.
+```sh
+git clone https://github.com/ShaunFerns/Game-Studio.git
+cd Game-Studio
+npm test
 ```
+Import createNavigator, FrameStats and validateManifest from src/index.mjs, or consume as a pinned Git dependency (@game-studio/core).
 
-See [Production standard](docs/production-standard.md), [asset manifest specification](docs/asset-manifest.md) and [Blender export](tools/blender/export_glb.py).
+## Repository guide
+- [Architecture](ARCHITECTURE.md)
+- [Agent instructions](AGENTS.md)
+- [Production workflows](pipelines/README.md)
+- [Tool intake and character candidates](docs/character-production-and-studio-review.md)
+- [Production standard](docs/production-standard.md)
+- [Manifest](docs/asset-manifest.md)
+- [Blender export](tools/blender/export_glb.py)
+- [Review questions and known risks](REVIEW.md)
 
-This is a foundation, not a fully featured game engine. No third-party art or AI-generated assets are bundled. Do not assume a reuse licence for this repository without explicit permission.
+Game-specific content belongs in separate repositories. No third-party art or AI model weights are bundled. Public visibility permits inspection; no reuse licence is granted by this README. Contact the owner for reuse permission.
