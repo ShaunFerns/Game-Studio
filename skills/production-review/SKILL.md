@@ -13,3 +13,5 @@ Inputs: brief, reference rights, source revision, artifact, target device and ac
 6. Compare approved and candidate outputs under identical conditions.
 7. Report severity, evidence location, reproduction steps and suggested correction. Mark unavailable evidence as untested.
 Output: pass/fail/untested per criterion, reviewer identity, revision and decision. Do not approve on narrative alone.
+
+For Blender changes, run the real fixture using `python tools/blender/roundtrip.py` when Blender is available. Record its measured results and separately inspect the actual delivered asset; a fixture pass alone never establishes character quality. If Blender cannot execute, label round-trip evidence untested. Keep the final approval separate from the generation step: assess the delivered output against acceptance criteria, not the generator's description.
