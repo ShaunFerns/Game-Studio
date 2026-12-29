@@ -1,4 +1,5 @@
 extends Node3D
+const DesktopProfile = preload("res://desktop_quality.gd")
 ## Standalone native desktop inspection; not a full gameplay system.
 const SPEED = 4.5
 const RUN_SPEED = 7.5
@@ -35,7 +36,9 @@ func _ready() -> void:
         push_error("Cannot import world")
         get_tree().quit(3)
         return
-    add_child(packed.instantiate())
+    var world_model = packed.instantiate()
+    add_child(world_model)
+    DesktopProfile.static_geometry(world_model)
     var road_env := WorldEnvironment.new()
     var env := Environment.new()
     var sky := Sky.new()
@@ -60,6 +63,7 @@ func _ready() -> void:
     sun.shadow_enabled = true
     sun.directional_shadow_max_distance = 100
     add_child(sun)
+    DesktopProfile.configure(env,sun,get_tree().root,true)
     for entry in parsed.colliders:
         add_box(entry.name, to_vec(entry.center), to_vec(entry.size))
         if entry.name != "ground" and test_wall.is_empty():
