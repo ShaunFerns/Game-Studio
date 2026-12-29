@@ -5,6 +5,9 @@ An early-stage, independent AI-assisted game production toolkit. The goal is to 
 **External architecture review requested.** Start with [REVIEW.md](REVIEW.md), then [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md).
 
 ## Current implementation
+- [42-tool audit](docs/tool-audit-2026-12-29.md) and machine-readable registry screening.
+- [Local asset intake](docs/local-asset-intake.md): private, provenance-tracked Blender/GLB pipeline with a tested texture swatch export; suitable for evaluating properly acquired Megascans textures.
+- Rigged mesh round-trip tested in Blender 4.3.2.
 - Renderer-independent planar navigation, collision and frame metrics in JavaScript.
 - Asset manifest validation and a headless Blender GLB export script.
 - Node unit tests and GitHub Actions workflow.

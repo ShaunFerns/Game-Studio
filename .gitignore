@@ -3,3 +3,8 @@ dist/
 coverage/
 *.blend1
 .DS_Store
+
+# Private licensed source assets and generated review work
+private-assets/
+private-output/
+__pycache__/
